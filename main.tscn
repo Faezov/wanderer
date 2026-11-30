@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cmco2k4eupurf"]
+
+[ext_resource type="Script" uid="uid://rcb8p7goecvs" path="res://sun.gd" id="1_272bh"]
+[ext_resource type="PackedScene" uid="uid://407spdx4rhq" path="res://assets/characters/ranger.glb" id="1_ranger"]
+[ext_resource type="Script" uid="uid://buq7k6spxvpv5" path="res://player.gd" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://dt02uptvso4lr" path="res://assets/environment/terrain.glb" id="3_terrain"]
+[ext_resource type="PackedScene" uid="uid://58tiyu76wjqu" path="res://assets/environment/trees/birch_01.glb" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dqrndjau4mher" path="res://assets/environment/trees/birch_02.glb" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://u8pdq7dwjp8w" path="res://assets/environment/trees/birch_03.glb" id="6_272bh"]
+
+[sub_resource type="Environment" id="Environment_day"]
+background_mode = 1
+background_color = Color(0.72, 0.8, 0.84, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.62
+
+[sub_resource type="CapsuleShape3D" id="Shape_player"]
+radius = 0.26
+height = 1.8
+
+[node name="Main" type="Node3D" unique_id=1973507926]
+
+[node name="Daylight" type="WorldEnvironment" parent="." unique_id=2137887438]
+environment = SubResource("Environment_day")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1957120823 node_paths=PackedStringArray("world_environment")]
+transform = Transform3D(0.8480481, 0.3938068, -0.3545852, 0, 0.66913056, 0.74314487, 0.52991927, -0.63022256, 0.5674549, 5.4639826, 18.871752, 16.83927)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 18.0
+script = ExtResource("1_272bh")
+world_environment = NodePath("../Daylight")
+
+[node name="Ground" parent="." unique_id=384129808 instance=ExtResource("3_terrain")]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=503362094]
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=2121616117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_player")
+
+[node name="Ranger" parent="Player" unique_id=15031902 instance=ExtResource("1_ranger")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.008, 0)
+
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=1484873675]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1.35, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/CameraPivot" unique_id=1271603842]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 0, 0)
+spring_length = 3.8
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot/SpringArm3D" unique_id=352177117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.8)
+current = true
+
+[node name="birch_01" parent="." unique_id=1179015481 instance=ExtResource("4_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9435673, -0.02147317, -2.6554875)
+
+[node name="birch_02" parent="." unique_id=88653612 instance=ExtResource("5_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 5)
+
+[node name="birch_03" parent="." unique_id=538309906 instance=ExtResource("6_272bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4)
