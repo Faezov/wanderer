@@ -1,10 +1,11 @@
 extends CharacterBody3D
 
+const IDLE := &"idle"
+const IDLE_LIBRARY := preload("res://assets/characters/ranger_idle_optimized.glb")
 const WALK := &"Armature|Armature|Armature_001|mixamo_com|Layer0_IN_PLACE_remap"
 const RUN_LIBRARY := preload("res://assets/characters/ranger_running_optimized.glb")
 const WALK_SPEED := 1.6
 const RUN_SPEED := 5.5
-const REST_TIME := 2.0 / 30.0
 const WALK_LIMIT := Vector2(49.5, 9.5)
 const MOUSE_SENSITIVITY := 0.0025
 const WALK_STEP_DB := -6.0
@@ -26,6 +27,9 @@ func _ready() -> void:
 	# Contact tracks target this player, so keep them off the shared imported clips.
 	var walk_library := animation.get_animation_library(&"").duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as AnimationLibrary
 	animation.remove_animation_library(&"")
+	var idle := IDLE_LIBRARY.get_animation(IDLE_LIBRARY.get_animation_list()[0])
+	idle.loop_mode = Animation.LOOP_LINEAR
+	walk_library.add_animation(IDLE, idle)
 	animation.add_animation_library(&"", walk_library)
 	_set_up_footfalls(WALK, 7, 23)
 	var clips := RUN_LIBRARY.get_animation_list()
@@ -35,7 +39,7 @@ func _ready() -> void:
 		_set_up_footfalls(run_clip, 5, 16)
 	else:
 		push_error("Expected exactly one run animation in %s, found %d." % [RUN_LIBRARY.resource_path, clips.size()])
-	rest()
+	animation.play(IDLE)
 
 
 func _set_up_footfalls(clip: StringName, left_frame: int, right_frame: int) -> void:
@@ -82,17 +86,9 @@ func _physics_process(delta: float) -> void:
 	var forward_travel := (position - previous).dot(direction)
 	moving_on_ground = is_on_floor() and forward_travel > 0.01 * delta
 
+	var clip := IDLE
 	if not input.is_zero_approx() and not position.is_equal_approx(previous):
 		ranger.rotation.y = atan2(direction.x, direction.z)
-		var clip := run_clip if running else WALK
-		if animation.current_animation != clip:
-			animation.play(clip, 0.15)
-	elif animation.is_playing():
-		rest()
-
-
-func rest() -> void:
-	animation.stop()
-	animation.play(WALK)
-	animation.seek(REST_TIME, true)
-	animation.pause()
+		clip = run_clip if running else WALK
+	if animation.current_animation != clip:
+		animation.play(clip, 0.15)

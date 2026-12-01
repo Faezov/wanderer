@@ -1,3 +1,7 @@
 .godot/
 RangerWalk.x86_64
-/assets/
+# Keep the idle animation import settings alongside the code that uses them.
+/assets/*
+!/assets/characters/
+/assets/characters/*
+!/assets/characters/ranger_idle_optimized.glb.import
