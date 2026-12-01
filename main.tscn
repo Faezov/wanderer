@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://cmco2k4eupurf"]
 
-[ext_resource type="Script" uid="uid://rcb8p7goecvs" path="res://sun.gd" id="1_272bh"]
+[ext_resource type="Script" uid="uid://rcb8p7goecvs" path="res://scripts/sun.gd" id="1_272bh"]
 [ext_resource type="PackedScene" uid="uid://407spdx4rhq" path="res://assets/characters/ranger.glb" id="1_ranger"]
-[ext_resource type="Script" uid="uid://buq7k6spxvpv5" path="res://player.gd" id="2_player"]
+[ext_resource type="Script" uid="uid://buq7k6spxvpv5" path="res://scripts/player.gd" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://dt02uptvso4lr" path="res://assets/environment/terrain.glb" id="3_terrain"]
 [ext_resource type="PackedScene" uid="uid://58tiyu76wjqu" path="res://assets/environment/trees/birch_01.glb" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://dqrndjau4mher" path="res://assets/environment/trees/birch_02.glb" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://u8pdq7dwjp8w" path="res://assets/environment/trees/birch_03.glb" id="6_272bh"]
+[ext_resource type="AudioStreamRandomizer" path="res://dirt_footsteps.tres" id="7_steps"]
 
 [sub_resource type="Environment" id="Environment_day"]
 background_mode = 1
@@ -38,6 +39,11 @@ world_environment = NodePath("../Daylight")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=503362094]
 script = ExtResource("2_player")
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="Player"]
+stream = ExtResource("7_steps")
+unit_size = 4.0
+max_polyphony = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=2121616117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
